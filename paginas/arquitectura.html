@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laravel — Arquitectura, Estructura y Base de Datos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-body-tertiary">
+
+  <!-- HEADER DE NAVEGACIÓN -->
+  <header class="sticky-top bg-dark border-bottom border-danger border-3 shadow-sm">
+    <nav class="navbar navbar-expand-lg container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-danger" href="../index.html">
+        <img src="../imagenes/inicio.webp" alt="Logo Laravel" width="40" height="40" class="rounded-circle border border-danger object-fit-cover">
+        <span>LARAVEL</span>
+        <span class="badge text-bg-danger fs-6 fw-semibold">v13</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link" href="../index.html">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold text-danger" href="./arquitectura.html">Arquitectura y Datos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./download.html">Instalación y Uso</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./tecnologias.html">Nuevas Tecnologías</a>
+          </li>
+        </ul>
+
+        <form class="d-flex gap-2" role="search" id="formBuscar">
+          <input class="form-control form-control-sm" type="search" id="inputBuscar" placeholder="Buscar tema..." aria-label="Buscar">
+          <button class="btn btn-danger btn-sm px-3" type="submit">Ir</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <!-- AVISO DEL BUSCADOR -->
+  <div class="container mt-3">
+    <div id="alertaBuscador" class="alert alert-warning alert-dismissible d-none mb-0" role="alert">
+      <span id="textoAlertaBuscador"></span>
+      <button type="button" class="btn-close" id="btnCerrarAlerta" aria-label="Cerrar"></button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="arquitectura-top" class="container py-4" style="scroll-margin-top: 84px;">
+
+    <!-- 1. PORTADA TÉCNICA -->
+    <section class="card bg-dark border-danger border-opacity-50 shadow-sm mb-4">
+      <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge text-bg-danger">Ingeniería de Sistemas · Tecnología II</span>
+          <span class="badge border border-secondary-subtle text-light-emphasis">Estructura Interna y Datos</span>
+        </div>
+
+        <h1 class="display-6 fw-bold mb-3">¿Cómo funciona Laravel por dentro?</h1>
+        <p class="text-light-emphasis mb-4">
+          Para programar con criterio no basta con memorizar comandos: importa entender <strong>dónde va cada archivo</strong>, <strong>cómo viaja una petición HTTP</strong>, <strong>cómo se organiza el patrón MVC</strong> y <strong>cómo se manejan los datos, vistas y seguridad</strong>.
+        </p>
+
+        <!-- ATALAJOS INTERNOS -->
+        <div class="d-flex flex-wrap gap-2">
+          <a href="#carpetas" class="btn btn-danger btn-sm fw-semibold px-3">1. Carpetas</a>
+          <a href="#ciclo-peticion" class="btn btn-outline-light btn-sm px-3">2. Ciclo de Petición</a>
+          <a href="#mvc-arquitectura" class="btn btn-outline-light btn-sm px-3">3. MVC y Piezas Clave</a>
+          <a href="#bd-eloquent" class="btn btn-outline-light btn-sm px-3">4. BD y Eloquent</a>
+          <a href="#blade-seguridad" class="btn btn-outline-light btn-sm px-3">5. Blade, Seguridad y N+1</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ESTRUCTURA DE CARPETAS -->
+    <section id="carpetas" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">01 · Organización</span>
+            <h2 class="h4 fw-bold mb-1">Estructura de carpetas de un proyecto Laravel</h2>
+            <p class="small text-secondary mb-0">Cada carpeta cumple un rol claro para evitar mezclar lógica, configuración, vistas y datos.</p>
+          </div>
+          <span class="small text-danger fw-semibold"><i class="bi bi-folder2-open me-1"></i> Regla: saber dónde crear o buscar cada archivo</span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>app/</code></h3>
+                <p class="small text-secondary mb-0">Guarda el código principal del sistema: <strong>Models</strong> (datos/Eloquent), <strong>Controllers</strong> (flujo y peticiones), <strong>Providers</strong> y clases de lógica.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>routes/</code></h3>
+                <p class="small text-secondary mb-0">Define las URLs y métodos HTTP (<code>GET</code>, <code>POST</code>, <code>PUT/PATCH</code>, <code>DELETE</code>) conectándolos con controladores o acciones.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>database/</code></h3>
+                <p class="small text-secondary mb-0">Contiene las <strong>migraciones</strong> (tablas en código), <strong>seeders</strong> (datos iniciales/prueba) y <strong>factories</strong> (registros ficticios).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>resources/</code></h3>
+                <p class="small text-secondary mb-0">Almacena las vistas <code>.blade.php</code>, archivos de idioma y recursos de interfaz antes de compilarse.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>public/</code></h3>
+                <p class="small text-secondary mb-0">Raíz pública del servidor web (Apache/Nginx). Aquí entra toda petición por <code>index.php</code> y van imágenes, CSS o JS públicos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><code>config/</code>, <code>storage/</code>, <code>tests/</code> y <code>vendor/</code></h3>
+                <p class="small text-secondary mb-0"><code>config/</code> ajusta servicios; <code>storage/</code> guarda logs, caché y archivos; <code>tests/</code> reúne pruebas; <code>vendor/</code> guarda paquetes de Composer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CICLO DE VIDA DE UNA PETICIÓN HTTP -->
+    <section id="ciclo-peticion" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="mb-3 pb-2 border-bottom border-secondary-subtle">
+          <span class="badge text-bg-danger mb-1">02 · Flujo HTTP</span>
+          <h2 class="h4 fw-bold mb-1">Ciclo de vida de una petición en Laravel</h2>
+          <p class="small text-secondary mb-0">Entender este recorrido ayuda a ubicar rápido dónde ocurre un error 404, un bloqueo de sesión o un fallo al guardar.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">Paso 1</span>
+                <h3 class="h6 fw-bold"><code>public/index.php</code></h3>
+                <p class="small text-secondary mb-0">Recibe la petición del servidor, carga el <em>autoloader</em> de Composer e inicia la aplicación.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">Paso 2</span>
+                <h3 class="h6 fw-bold">Middlewares globales</h3>
+                <p class="small text-secondary mb-0">Preparan sesiones, cookies, entorno y filtros generales antes de entrar a la ruta.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">Paso 3</span>
+                <h3 class="h6 fw-bold">Ruta y filtros de ruta</h3>
+                <p class="small text-secondary mb-0">Busca URL + método HTTP y valida middlewares específicos (como <code>auth</code> o límite de peticiones).</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">Paso 4</span>
+                <h3 class="h6 fw-bold">Controlador</h3>
+                <p class="small text-secondary mb-0">Valida datos, coordina modelos o servicios y resuelve dependencias automáticamente.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg">
+            <div class="card bg-body-tertiary border-danger border-opacity-50 h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">Paso 5</span>
+                <h3 class="h6 fw-bold">Respuesta</h3>
+                <p class="small text-secondary mb-0">Devuelve una vista Blade, una redirección con mensaje o una respuesta JSON hacia el cliente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PATRÓN MVC Y PIEZAS INTERNAS -->
+    <section id="mvc-arquitectura" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="mb-3 pb-2 border-bottom border-secondary-subtle">
+          <span class="badge text-bg-danger mb-1">03 · Patrones y Arquitectura</span>
+          <h2 class="h4 fw-bold mb-1">Patrón MVC y componentes internos clave</h2>
+          <p class="small text-secondary mb-0">Cómo se reparten las responsabilidades para que el código no quede amontonado en un solo archivo.</p>
+        </div>
+
+        <div class="table-responsive mb-4">
+          <table class="table table-dark table-bordered align-middle mb-0 small">
+            <thead class="table-danger text-dark">
+              <tr>
+                <th style="width: 22%;">Capa MVC</th>
+                <th style="width: 40%;">Responsabilidad</th>
+                <th>Ejemplo en un sistema</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="fw-bold text-danger">Modelo (Model)</td>
+                <td class="text-light-emphasis">Representa una entidad/tabla y sus reglas o relaciones de datos con Eloquent.</td>
+                <td class="text-secondary">Consultar estudiantes inscritos, registrar un producto o vincular pedidos con clientes.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-danger">Vista (View)</td>
+                <td class="text-light-emphasis">Muestra la interfaz HTML al usuario usando plantillas Blade.</td>
+                <td class="text-secondary">Renderizar un listado de categorías, un formulario de alta o alertas de confirmación.</td>
+              </tr>
+              <tr>
+                <td class="fw-bold text-danger">Controlador (Controller)</td>
+                <td class="text-light-emphasis">Recibe la petición, valida entradas, llama modelos/servicios y retorna la respuesta.</td>
+                <td class="text-secondary">Procesar un formulario de registro, guardar en base de datos y redirigir con aviso.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-info">Service Container</h3>
+                <p class="small text-secondary mb-0">Instancia clases y resuelve dependencias automáticamente cuando las pides en constructores o métodos.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-info">Service Providers y Facades</h3>
+                <p class="small text-secondary mb-0">Los <em>Providers</em> registran servicios al arrancar; las <em>Facades</em> (<code>Cache::</code>, <code>DB::</code>, <code>Log::</code>) dan acceso limpio.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-info">Autorización y Eventos</h3>
+                <p class="small text-secondary mb-0"><em>Gates/Policies</em> controlan permisos de usuario; <em>Eventos y Listeners</em> desacoplan acciones como enviar correos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BASES DE DATOS, MIGRACIONES Y ELOQUENT ORM -->
+    <section id="bd-eloquent" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">04 · Persistencia de Datos</span>
+            <h2 class="h4 fw-bold mb-1">Migraciones, Seeders, Factories y Eloquent ORM</h2>
+            <p class="small text-secondary mb-0">Cómo versionar tablas en equipo y consultar datos de forma legible desde PHP.</p>
+          </div>
+          <a href="./download.html" class="btn btn-outline-danger btn-sm">Ver comandos Artisan →</a>
+        </div>
+
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger mb-2"><i class="bi bi-database-gear me-1"></i> Migraciones, Seeders, Factories y Transacciones</h3>
+                <ul class="small text-secondary mb-0">
+                  <li class="mb-2"><strong>Migraciones (<code>up</code> / <code>down</code>):</strong> versionan tablas y columnas en código para que todo el equipo tenga el mismo esquema.</li>
+                  <li class="mb-2"><strong>Seeders y Factories:</strong> cargan datos iniciales (roles, categorías) y registros de prueba sin llenarlos a mano.</li>
+                  <li><strong>Transacciones:</strong> aseguran que operaciones multi-tabla (como ventas + stock) no queden a medias si ocurre un error.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger mb-2"><i class="bi bi-diagram-3 me-1"></i> Eloquent ORM y Relaciones</h3>
+                <ul class="small text-secondary mb-0">
+                  <li class="mb-2"><strong>Modelos y convenciones:</strong> vinculan clases en singular (<code>Producto</code>) con tablas en plural (<code>productos</code>), usando <code>$fillable</code> y <code>$casts</code>.</li>
+                  <li class="mb-2"><strong>Relaciones:</strong> uno a uno (<code>hasOne</code>/<code>belongsTo</code>), uno a muchos (<code>hasMany</code>/<code>belongsTo</code>) y muchos a muchos (<code>belongsToMany</code>).</li>
+                  <li><strong>Consultas y Scopes:</strong> encadenan filtros (<code>where</code>, <code>orderBy</code>, <code>paginate</code>) y reglas reutilizables en el modelo.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-black border border-secondary-subtle rounded-3 p-3 small font-monospace text-light-emphasis overflow-x-auto">
+<pre class="mb-0"><span class="text-secondary">// Ejemplo sencillo de modelo Eloquent con asignación segura, casteos y relación</span>
+<span class="text-info">class</span> <span class="text-warning">Producto</span> <span class="text-info">extends</span> Model
+{
+    <span class="text-info">protected</span> $fillable = [<span class="text-success">'categoria_id'</span>, <span class="text-success">'nombre'</span>, <span class="text-success">'precio'</span>, <span class="text-success">'stock'</span>];
+
+    <span class="text-info">protected</span> $casts = [
+        <span class="text-success">'precio'</span> =&gt; <span class="text-success">'decimal:2'</span>,
+        <span class="text-success">'stock'</span>  =&gt; <span class="text-success">'integer'</span>,
+    ];
+
+    <span class="text-info">public function</span> <span class="text-warning">categoria</span>(): BelongsTo
+    {
+        <span class="text-info">return</span> $this-&gt;belongsTo(Categoria::class);
+    }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. VISTAS BLADE, SEGURIDAD Y RENDIMIENTO (N+1) -->
+    <section id="blade-seguridad" class="card bg-dark border-secondary-subtle shadow-sm mb-2" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="mb-3 pb-2 border-bottom border-secondary-subtle">
+          <span class="badge text-bg-danger mb-1">05 · Interfaz, Seguridad y Rendimiento</span>
+          <h2 class="h4 fw-bold mb-1">Vistas Blade, protección web y cuidado del rendimiento</h2>
+          <p class="small text-secondary mb-0">Buenas prácticas esenciales al construir interfaces, validar formularios y escalar consultas.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger mb-2"><i class="bi bi-layout-text-window-reverse me-1"></i> Vistas Blade y Validación</h3>
+                <p class="small text-secondary mb-2">
+                  Las vistas <code>.blade.php</code> reutilizan plantillas base y usan directivas como <code>@if</code>, <code>@foreach</code> o <code>@forelse</code>.
+                </p>
+                <p class="small text-secondary mb-0">
+                  La validación (en controladores o clases <strong>FormRequest</strong>) verifica campos como <code>required</code>, <code>email</code>, <code>numeric</code> o <code>unique</code> antes de guardar.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-warning border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-warning mb-2"><i class="bi bi-shield-lock me-1"></i> Medidas de Seguridad</h3>
+                <ul class="small text-light-emphasis mb-0">
+                  <li class="mb-1"><strong>CSRF:</strong> tokens en formularios para validar el origen de la petición.</li>
+                  <li class="mb-1"><strong>XSS:</strong> <code>{{ $dato }}</code> escapa salida por defecto en Blade.</li>
+                  <li class="mb-1"><strong>SQL Injection:</strong> consultas preparadas y Eloquent parametrizado.</li>
+                  <li><strong>Credenciales y entorno:</strong> contraseñas con hash y <code>APP_DEBUG=false</code> en producción.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-info border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-speedometer2 me-1"></i> Rendimiento y Problema N+1</h3>
+                <p class="small text-secondary mb-2">
+                  Consultar relaciones dentro de un bucle sin carga anticipada dispara decenas o cientos de consultas extra (<strong>problema N+1</strong>).
+                </p>
+                <p class="small text-secondary mb-0">
+                  Se previene usando <code>with()</code> (<em>eager loading</em>), paginando listados largos y apoyándose en caché cuando convenga.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark border-top border-danger border-3 py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="small text-secondary">UBI La Paz · Ingeniería de Sistemas · Tecnología II</span>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="../index.html" class="btn btn-outline-light btn-sm">Inicio</a>
+        <a href="./arquitectura.html" class="btn btn-outline-light btn-sm">Arquitectura y Datos</a>
+        <a href="./download.html" class="btn btn-outline-light btn-sm">Instalación y Uso</a>
+        <a href="./tecnologias.html" class="btn btn-outline-light btn-sm">Nuevas Tecnologías</a>
+        <a href="https://laravel.com/docs" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm">Docs Oficiales</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const formBuscar = document.getElementById("formBuscar");
+      const inputBuscar = document.getElementById("inputBuscar");
+      const alerta = document.getElementById("alertaBuscador");
+      const textoAlerta = document.getElementById("textoAlertaBuscador");
+      const btnCerrarAlerta = document.getElementById("btnCerrarAlerta");
+
+      if (btnCerrarAlerta && alerta) {
+        btnCerrarAlerta.addEventListener("click", () => alerta.classList.add("d-none"));
+      }
+
+      const destinos = [
+        { keys: ["carpeta", "carpetas", "app", "routes", "public", "storage", "config"], url: "#carpetas" },
+        { keys: ["ciclo", "peticion", "http", "middleware", "index.php", "flujo"], url: "#ciclo-peticion" },
+        { keys: ["mvc", "modelo", "vista", "controlador", "container", "facade", "provider", "evento"], url: "#mvc-arquitectura" },
+        { keys: ["migracion", "migraciones", "seeder", "factory", "eloquent", "orm", "relacion", "transaccion"], url: "#bd-eloquent" },
+        { keys: ["blade", "validacion", "seguridad", "csrf", "xss", "sql", "n+1", "rendimiento", "with"], url: "#blade-seguridad" },
+        { keys: ["inicio", "historia", "ventaja", "aplicacion", "que es"], page: "../index.html" },
+        { keys: ["instalar", "instalacion", "composer", "artisan", "env", "uso"], page: "./download.html" },
+        { keys: ["tecnologia", "tecnologias", "ia", "vector", "nube", "colas"], page: "./tecnologias.html" }
+      ];
+
+      if (formBuscar && inputBuscar) {
+        formBuscar.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = inputBuscar.value.trim().toLowerCase();
+          if (!q) {
+            inputBuscar.focus();
+            return;
+          }
+
+          const match = destinos.find((item) => item.keys.some((k) => q.includes(k)));
+          if (match) {
+            if (alerta) alerta.classList.add("d-none");
+            if (match.page) {
+              window.location.href = match.page;
+              return;
+            }
+            const sec = document.querySelector(match.url);
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          } else if (alerta && textoAlerta) {
+            textoAlerta.textContent = `Sin coincidencia para "${inputBuscar.value.trim()}". Prueba con: carpetas, ciclo, mvc, eloquent, blade, seguridad o n+1.`;
+            alerta.classList.remove("d-none");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

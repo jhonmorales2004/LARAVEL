@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laravel — Fundamentos, Historia y Aplicaciones</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="bg-body-tertiary">
+
+  <!-- HEADER DE NAVEGACIÓN -->
+  <header class="sticky-top bg-dark border-bottom border-danger border-3 shadow-sm">
+    <nav class="navbar navbar-expand-lg container py-2">
+      <a class="navbar-brand d-flex align-items-center gap-2 fw-bold fs-4 text-danger" href="#inicio">
+        <img src="./imagenes/inicio.webp" alt="Logo Laravel" width="40" height="40" class="rounded-circle border border-danger object-fit-cover">
+        <span>LARAVEL</span>
+        <span class="badge text-bg-danger fs-6 fw-semibold">v13</span>
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuPrincipal">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+          <li class="nav-item">
+            <a class="nav-link active fw-semibold" href="#inicio">Inicio</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./paginas/arquitectura.html">Arquitectura y Datos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link fw-semibold text-danger" href="./paginas/download.html">Instalación y Uso</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="./paginas/tecnologias.html">Nuevas Tecnologías</a>
+          </li>
+        </ul>
+
+        <form class="d-flex gap-2" role="search" id="formBuscar">
+          <input class="form-control form-control-sm" type="search" id="inputBuscar" placeholder="Buscar en exposición..." aria-label="Buscar">
+          <button class="btn btn-danger btn-sm px-3" type="submit">Ir</button>
+        </form>
+      </div>
+    </nav>
+  </header>
+
+  <!-- AVISO DEL BUSCADOR -->
+  <div class="container mt-3">
+    <div id="alertaBuscador" class="alert alert-warning alert-dismissible d-none mb-0" role="alert">
+      <span id="textoAlertaBuscador"></span>
+      <button type="button" class="btn-close" id="btnCerrarAlerta" aria-label="Cerrar"></button>
+    </div>
+  </div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="inicio" class="container py-4" style="scroll-margin-top: 84px;">
+
+    <!-- 1. PORTADA / HERO -->
+    <section class="card bg-dark border-danger border-opacity-50 shadow-sm mb-4 overflow-hidden">
+      <div class="row g-0 align-items-center">
+        <div class="col-lg-6 p-4 p-md-5">
+          <div class="d-flex flex-wrap gap-2 mb-3">
+            <span class="badge text-bg-danger">Ingeniería de Sistemas · Tecnología II</span>
+            <span class="badge border border-secondary-subtle text-light-emphasis">Marco Teórico</span>
+          </div>
+
+          <h1 class="display-6 fw-bold mb-3">Laravel: orden y claridad para aplicaciones web en PHP</h1>
+          <p class="text-light-emphasis mb-4">
+            Framework web de código abierto creado por <strong>Taylor Otwell</strong>. Organiza el desarrollo bajo el patrón <strong>MVC</strong> para que equipos y proyectos crezcan sin caos, repeticiones ni vulnerabilidades básicas.
+          </p>
+
+          <div class="row g-2 text-center mb-4">
+            <div class="col-4">
+              <div class="border border-secondary-subtle rounded-3 p-2 bg-body-tertiary">
+                <div class="fw-bold text-danger fs-5">2011</div>
+                <div class="small text-secondary">Origen</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary-subtle rounded-3 p-2 bg-body-tertiary">
+                <div class="fw-bold text-danger fs-5">MVC</div>
+                <div class="small text-secondary">Arquitectura</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="border border-secondary-subtle rounded-3 p-2 bg-body-tertiary">
+                <div class="fw-bold text-danger fs-5">PHP 8.3+</div>
+                <div class="small text-secondary">Laravel v13</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ATALAJOS RÁPIDOS DE EXPOSICIÓN -->
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#que-es" class="btn btn-danger btn-sm fw-semibold px-3">1. ¿Qué es?</a>
+            <a href="#historia-linea" class="btn btn-outline-light btn-sm px-3">2. Historia</a>
+            <a href="#aplicaciones" class="btn btn-outline-light btn-sm px-3">3. Aplicaciones</a>
+            <a href="#ventajas" class="btn btn-outline-light btn-sm px-3">4. Ventajas y Retos</a>
+          </div>
+        </div>
+
+        <div class="col-lg-6 p-3 p-lg-4">
+          <figure class="mb-0 position-relative rounded-3 overflow-hidden border border-secondary-subtle">
+            <img src="./imagenes/inicio.webp" class="d-block w-100 object-fit-cover" style="height: 360px;" alt="Laravel framework desarrollo web moderno">
+            <figcaption class="bg-dark bg-opacity-90 border-top border-secondary-subtle px-3 py-2 small text-light-emphasis d-flex align-items-center justify-content-between">
+              <span><i class="bi bi-layers text-danger me-1"></i> Del código suelto a una arquitectura web estructurada</span>
+              <span class="badge text-bg-dark border border-danger text-danger">PHP Moderno</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ¿QUÉ ES LARAVEL Y QUÉ PROBLEMA RESUELVE? -->
+    <section id="que-es" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">01 · Fundamento</span>
+            <h2 class="h4 fw-bold mb-1">¿Qué es Laravel y qué problema resuelve?</h2>
+            <p class="small text-secondary mb-0">Idea central para exponer: pasar de scripts aislados a un sistema mantenible.</p>
+          </div>
+          <span class="small text-danger fw-semibold"><i class="bi bi-chat-quote me-1"></i> Idea clave: convenciones que evitan repetir código</span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="card bg-body-tertiary border-warning border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-warning mb-2"><i class="bi bi-exclamation-triangle me-1"></i> El problema con archivos PHP sueltos</h3>
+                <p class="small text-light-emphasis mb-2">
+                  Crear <code>index.php</code>, <code>registro.php</code> o <code>guardar.php</code> con SQL directo sirve al inicio, pero al crecer el proyecto aparecen fallas:
+                </p>
+                <ul class="small text-secondary mb-0">
+                  <li class="mb-1"><strong>Repetición constante:</strong> cambiar una conexión, fecha o regla obliga a editar varios archivos a mano.</li>
+                  <li class="mb-1"><strong>Desorden en equipo:</strong> sin una estructura común, cada integrante organiza archivos distinto y surgen conflictos.</li>
+                  <li><strong>Seguridad frágil:</strong> resulta fácil olvidar controles de acceso, validación o protección en formularios.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="card bg-body-tertiary border-danger border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger mb-2"><i class="bi bi-check2-circle me-1"></i> La solución que aporta Laravel</h3>
+                <p class="small text-light-emphasis mb-2">
+                  Provee una base ya armada ("baterías incluidas") con carpetas claras y soluciones listas para tareas repetitivas:
+                </p>
+                <ul class="small text-secondary mb-0">
+                  <li class="mb-1"><strong>Arquitectura MVC:</strong> separa datos (<em>Modelo</em>), interfaz (<em>Vista</em>) y flujo/lógica (<em>Controlador</em>).</li>
+                  <li class="mb-1"><strong>Código expresivo:</strong> sintaxis legible que facilita retomar o revisar el sistema semanas después.</li>
+                  <li><strong>Herramientas integradas:</strong> rutas, validaciones, autenticación, migraciones y correo listos desde el inicio.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. EVOLUCIÓN HISTÓRICA (2011 - 2026) -->
+    <section id="historia-linea" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">02 · Historia</span>
+            <h2 class="h4 fw-bold mb-1">Evolución histórica de Laravel (2011 – 2026)</h2>
+            <p class="small text-secondary mb-0">De una alternativa expresiva en PHP a una plataforma madura, modular y moderna.</p>
+          </div>
+          <span class="small text-secondary">Creador: <strong class="text-light-emphasis">Taylor Otwell</strong></span>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">2011 – 2012</span>
+                <h3 class="h6 fw-bold">Orígenes (v1 a v3)</h3>
+                <p class="small text-secondary mb-0">
+                  Lanzado en junio de 2011 para ofrecer una sintaxis más limpia y cómoda. En Laravel 3 suma migraciones de base de datos, caché y autenticación.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">2013 – 2014</span>
+                <h3 class="h6 fw-bold">Modularidad y Composer (v4)</h3>
+                <p class="small text-secondary mb-0">
+                  Adopta <strong>Composer</strong> como gestor de dependencias y divide su núcleo en componentes (<em>Illuminate</em>), mejorando el desacoplamiento.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">2015 – 2024</span>
+                <h3 class="h6 fw-bold">Consolidación y LTS (v5 a v11)</h3>
+                <p class="small text-secondary mb-0">
+                  Afianza la estructura de carpetas, <em>Form Requests</em>, colas, soporte LTS, componentes Blade y arranques de proyecto más limpios.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="card bg-body-tertiary border-danger border-opacity-50 h-100">
+              <div class="card-body">
+                <span class="badge text-bg-danger mb-2">2025 – 2026</span>
+                <h3 class="h6 fw-bold">Etapa Actual (PHP 8.3+ y v13)</h3>
+                <p class="small text-secondary mb-0">
+                  Aprovecha tipado fuerte, atributos y <em>enums</em> de PHP 8+, incorporando capacidades nativas de <strong>IA</strong>, búsqueda vectorial y APIs JSON.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ¿EN QUÉ SE APLICA EN LA VIDA REAL? -->
+    <section id="aplicaciones" class="card bg-dark border-secondary-subtle shadow-sm mb-4" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">03 · Aplicaciones</span>
+            <h2 class="h4 fw-bold mb-0">¿En qué tipos de sistemas se aplica Laravel?</h2>
+          </div>
+          <a href="./paginas/arquitectura.html" class="btn btn-outline-danger btn-sm">Ver arquitectura interna →</a>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><i class="bi bi-building-gear me-1"></i> Sistemas de Gestión y Control</h3>
+                <p class="small text-secondary mb-0">Inventarios, ventas, almacenes, control académico, préstamos de biblioteca y administración interna.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><i class="bi bi-hdd-network me-1"></i> APIs RESTful y Backends</h3>
+                <p class="small text-secondary mb-0">Endpoints JSON que alimentan aplicaciones móviles o frontends modernos hechos con React, Vue, Inertia o Livewire.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><i class="bi bi-cart-check me-1"></i> Comercio Electrónico</h3>
+                <p class="small text-secondary mb-0">Catálogos de productos, filtros, carritos de compra, gestión de pedidos, clientes y pagos en línea.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-6">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><i class="bi bi-mortarboard me-1"></i> Portales Institucionales y Educativos</h3>
+                <p class="small text-secondary mb-0">Plataformas académicas, inscripciones, publicación de noticias, trámites digitales y reportes.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-6">
+            <div class="card bg-body-tertiary border-secondary-subtle h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-danger"><i class="bi bi-cloud-arrow-up me-1"></i> Aplicaciones SaaS</h3>
+                <p class="small text-secondary mb-0">Servicios web multiusuario donde distintas organizaciones operan con roles, permisos y datos separados.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VENTAJAS, DIFICULTADES Y CONTEXTO LOCAL -->
+    <section id="ventajas" class="card bg-dark border-secondary-subtle shadow-sm mb-2" style="scroll-margin-top: 84px;">
+      <div class="card-body p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-2 border-bottom border-secondary-subtle">
+          <div>
+            <span class="badge text-bg-danger mb-1">04 · Balance y Contexto</span>
+            <h2 class="h4 fw-bold mb-0">Ventajas, dificultades al empezar y valor en Bolivia</h2>
+          </div>
+          <a href="./paginas/download.html" class="btn btn-danger btn-sm fw-semibold">Ir a Instalación y Uso →</a>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-success border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-success mb-2"><i class="bi bi-hand-thumbs-up me-1"></i> Ventajas principales</h3>
+                <ul class="small text-light-emphasis mb-0">
+                  <li class="mb-2"><strong>Desarrollo ágil:</strong> enrutamiento, sesiones, validación y base de datos ya integrados.</li>
+                  <li class="mb-2"><strong>Orden predecible:</strong> todos saben dónde ubicar rutas, modelos, controladores y vistas.</li>
+                  <li class="mb-2"><strong>Documentación clara:</strong> guías oficiales completas y comunidad muy activa.</li>
+                  <li><strong>Escala gradual:</strong> útil tanto en prácticas universitarias como en sistemas formales.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-warning border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-warning mb-2"><i class="bi bi-tools me-1"></i> Dificultades al empezar</h3>
+                <ul class="small text-light-emphasis mb-0">
+                  <li class="mb-2"><strong>Curva inicial:</strong> familiarizarse con terminal, Composer, migraciones, Eloquent y Blade toma práctica.</li>
+                  <li class="mb-2"><strong>Controladores cargados:</strong> mezclar validaciones, consultas y reglas en un solo método dificulta el mantenimiento.</li>
+                  <li><strong>Errores de entorno:</strong> fallos en <code>.env</code>, permisos de carpetas o caché sin limpiar en las primeras pruebas.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4">
+            <div class="card bg-body-tertiary border-info border-opacity-50 h-100">
+              <div class="card-body">
+                <h3 class="h6 fw-bold text-info mb-2"><i class="bi bi-geo-alt me-1"></i> Enfoque en Bolivia</h3>
+                <ul class="small text-light-emphasis mb-0">
+                  <li class="mb-2"><strong>Relevancia práctica:</strong> PHP y Laravel siguen muy presentes en sistemas web de empresas e instituciones locales.</li>
+                  <li class="mb-2"><strong>Trabajo en equipo con Git:</strong> migraciones y convenciones ayudan a evitar choques al integrar módulos.</li>
+                  <li><strong>Formación profesional:</strong> fortalece buenas prácticas de ingeniería de software desde el aula.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-dark border-top border-danger border-3 py-4 mt-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span class="small text-secondary">UBI La Paz · Ingeniería de Sistemas · Tecnología II</span>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="#inicio" class="btn btn-outline-light btn-sm">Inicio</a>
+        <a href="./paginas/arquitectura.html" class="btn btn-outline-light btn-sm">Arquitectura y Datos</a>
+        <a href="./paginas/download.html" class="btn btn-outline-light btn-sm">Instalación y Uso</a>
+        <a href="./paginas/tecnologias.html" class="btn btn-outline-light btn-sm">Nuevas Tecnologías</a>
+        <a href="https://laravel.com/docs" target="_blank" rel="noopener noreferrer" class="btn btn-danger btn-sm">Docs Oficiales</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const formBuscar = document.getElementById("formBuscar");
+      const inputBuscar = document.getElementById("inputBuscar");
+      const alerta = document.getElementById("alertaBuscador");
+      const textoAlerta = document.getElementById("textoAlertaBuscador");
+      const btnCerrarAlerta = document.getElementById("btnCerrarAlerta");
+
+      if (btnCerrarAlerta && alerta) {
+        btnCerrarAlerta.addEventListener("click", () => alerta.classList.add("d-none"));
+      }
+
+      const destinos = [
+        { keys: ["que es", "problema", "php", "definicion", "mvc"], url: "#que-es" },
+        { keys: ["historia", "2011", "taylor", "otwell", "evolucion", "composer"], url: "#historia-linea" },
+        { keys: ["aplica", "aplicaciones", "sistemas", "ecommerce", "saas", "casos", "api"], url: "#aplicaciones" },
+        { keys: ["ventaja", "ventajas", "dificultad", "bolivia", "beneficios", "retos"], url: "#ventajas" },
+        { keys: ["arquitectura", "eloquent", "migracion", "blade", "carpetas", "datos", "seguridad", "peticion"], page: "./paginas/arquitectura.html" },
+        { keys: ["instalar", "instalacion", "descargar", "cli", "new", "dev", "uso", "artisan", "env"], page: "./paginas/download.html" },
+        { keys: ["tecnologia", "tecnologias", "ia", "vector", "nube", "colas", "novedad"], page: "./paginas/tecnologias.html" }
+      ];
+
+      if (formBuscar && inputBuscar) {
+        formBuscar.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const q = inputBuscar.value.trim().toLowerCase();
+          if (!q) {
+            inputBuscar.focus();
+            return;
+          }
+
+          const match = destinos.find((item) => item.keys.some((k) => q.includes(k)));
+          if (match) {
+            if (alerta) alerta.classList.add("d-none");
+            if (match.page) {
+              window.location.href = match.page;
+              return;
+            }
+            const sec = document.querySelector(match.url);
+            if (sec) sec.scrollIntoView({ behavior: "smooth" });
+          } else if (alerta && textoAlerta) {
+            textoAlerta.textContent = `Sin coincidencia para "${inputBuscar.value.trim()}". Prueba con: qué es, historia, aplicaciones, ventajas, arquitectura, instalar o tecnologías.`;
+            alerta.classList.remove("d-none");
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
